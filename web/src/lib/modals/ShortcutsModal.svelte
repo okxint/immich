@@ -1,6 +1,9 @@
 <script lang="ts">
   import { authManager } from '$lib/managers/auth-manager.svelte';
   import { Icon, Modal, ModalBody } from '@immich/ui';
+
+  const isMacOS = typeof navigator !== 'undefined' && /Mac(intosh|Intel)/.test(navigator.userAgent);
+  const ctrlKey = isMacOS ? '⌘' : 'Ctrl';
   import { mdiInformationOutline } from '@mdi/js';
   import { t } from 'svelte-i18n';
 
@@ -31,8 +34,8 @@
         { key: ['g'], action: $t('navigate_to_time') },
         { key: ['x'], action: $t('select') },
         { key: ['Esc'], action: $t('back_close_deselect') },
-        { key: ['Ctrl', 'k'], action: $t('search_your_photos') },
-        { key: ['Ctrl', '⇧', 'k'], action: $t('open_the_search_filters') },
+        { key: [ctrlKey, 'k'], action: $t('search_your_photos') },
+        { key: [ctrlKey, '⇧', 'k'], action: $t('open_the_search_filters') },
       ],
       actions: [
         { key: ['f'], action: $t('favorite_or_unfavorite_photo') },

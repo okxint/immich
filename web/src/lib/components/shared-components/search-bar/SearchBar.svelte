@@ -137,7 +137,12 @@
   };
 </script>
 
-<svelte:document use:shortcuts={[{ shortcut: { ctrl: true, key: 'k' }, onShortcut: () => input?.select() }]} />
+<svelte:document
+  use:shortcuts={[
+    { shortcut: { ctrl: true, key: 'k' }, onShortcut: () => input?.select() },
+    { shortcut: { meta: true, key: 'k' }, onShortcut: () => input?.select() },
+  ]}
+/>
 
 <div class="relative z-auto w-full" use:focusOutside={{ onFocusOut }} tabindex="-1">
   <form
