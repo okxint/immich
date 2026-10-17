@@ -40,7 +40,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import type { SwipeCustomEvent } from 'svelte-gestures';
   import { t } from 'svelte-i18n';
-  import { fly } from 'svelte/transition';
+  import { fade, fly } from 'svelte/transition';
   import Thumbnail from '../assets/thumbnail/thumbnail.svelte';
   import ActivityStatus from './activity-status.svelte';
   import ActivityViewer from './activity-viewer.svelte';
@@ -96,6 +96,7 @@
     slideshowNavigation,
     slideshowState,
     slideshowRepeat,
+    slideshowTransition,
   } = slideshowStore;
   const stackThumbnailSize = 60;
   const stackSelectedThumbnailSize = 65;
@@ -535,7 +536,15 @@
     {:else if viewerKind === 'CropArea'}
       <CropArea {asset} />
     {:else if viewerKind === 'PhotoViewer'}
-      <PhotoViewer cursor={{ ...cursor, current: asset }} {sharedLink} {onSwipe} />
+      {#if $slideshowState !== SlideshowState.None && $slideshowTransition}
+        {#key asset.id}
+          <div class="h-full w-full" in:fade={{ duration: 800 }}>
+            <PhotoViewer cursor={{ ...cursor, current: asset }} {sharedLink} {onSwipe} />
+          </div>
+        {/key}
+      {:else}
+        <PhotoViewer cursor={{ ...cursor, current: asset }} {sharedLink} {onSwipe} />
+      {/if}
     {:else if viewerKind === 'VideoViewer'}
       <VideoViewer
         {asset}
