@@ -192,7 +192,7 @@ export class MonthGroup {
         people: null, // People are not included in the bucket assets
       };
 
-      if (bucketAssets.latitude?.[i] && bucketAssets.longitude?.[i]) {
+      if (bucketAssets.latitude?.[i] != null && bucketAssets.longitude?.[i] != null) {
         timelineAsset.latitude = bucketAssets.latitude?.[i];
         timelineAsset.longitude = bucketAssets.longitude?.[i];
       }

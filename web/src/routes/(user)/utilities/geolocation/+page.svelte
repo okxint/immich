@@ -107,7 +107,7 @@
   };
 
   const hasGps = (asset: TimelineAsset) => {
-    return !!asset.latitude && !!asset.longitude;
+    return asset.latitude != null && asset.longitude != null;
   };
 
   const handleThumbnailClick = (
